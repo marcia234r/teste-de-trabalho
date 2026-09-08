@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reinos em Chamas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="crest">♜</span><div><h1>REINOS EM CHAMAS</h1><p>A saga do trono · Semana <span id="week">1</span></p></div></div>
+      <div class="top-actions"><span class="season">☀ Primavera, Ano 1</span><button id="end-turn" class="gold-button">Encerrar semana <span>›</span></button></div>
+    </header>
+    <section class="resources" aria-label="Recursos do reino">
+      <article><span>☀</span><div><small>OURO</small><strong id="gold">240</strong><em id="gold-change">+42 / semana</em></div></article>
+      <article><span>♧</span><div><small>COMIDA</small><strong id="food">160</strong><em id="food-change">+35 / semana</em></div></article>
+      <article><span>▰</span><div><small>MADEIRA</small><strong id="wood">120</strong><em>+18 / semana</em></div></article>
+      <article><span>◇</span><div><small>PEDRA</small><strong id="stone">80</strong><em>+10 / semana</em></div></article>
+      <article><span>✦</span><div><small>MANA</small><strong id="mana">25</strong><em>+3 / semana</em></div></article>
+      <article><span>♛</span><div><small>PRESTÍGIO</small><strong id="prestige">12</strong><em>Barão</em></div></article>
+    </section>
+    <nav class="tabs" aria-label="Navegação principal">
+      <button class="tab active" data-view="kingdom">⌂ Reino</button><button class="tab" data-view="buildings">♜ Construir</button><button class="tab" data-view="technology">✦ Pesquisa</button><button class="tab" data-view="battle">⚔ Guerra</button>
+    </nav>
+    <section id="kingdom" class="view active-view">
+      <div class="dashboard-grid">
+        <section class="map-card panel">
+          <div class="panel-heading"><div><span class="eyebrow">SEU DOMÍNIO</span><h2>Cinzas Altas</h2></div><span class="status-dot">● Em paz</span></div>
+          <div class="map-scene"><div class="mountain one"></div><div class="mountain two"></div><div class="river"></div><div class="road"></div><div class="castle"><i></i><i></i><i></i><b>♜</b></div><div class="castle-label">CASTELO<br><strong>NÍVEL 1</strong></div><div class="farm f1">♧</div><div class="farm f2">♧</div><div class="village">⌂⌂⌂</div><div class="map-flag">▲</div><div class="map-tip">Campos secos<br><b>Produção +35 comida</b></div></div>
+          <div class="map-footer"><span>☁ Clima: limpo</span><span>♧ 218 aldeões</span><span>⚔ Guarnição: 12</span></div>
+        </section>
+        <aside class="panel kingdom-status">
+          <div class="panel-heading"><div><span class="eyebrow">ESTADO DO REINO</span><h2>O povo observa</h2></div></div>
+          <div class="meter"><div><span>Felicidade</span><b id="happiness-value">62%</b></div><div class="bar"><i id="happiness-bar" style="width:62%"></i></div></div>
+          <div class="meter"><div><span>Saúde</span><b>74%</b></div><div class="bar health"><i style="width:74%"></i></div></div>
+          <div class="meter"><div><span>Lealdade</span><b id="loyalty-value">58%</b></div><div class="bar loyalty"><i id="loyalty-bar" style="width:58%"></i></div></div><hr>
+          <span class="eyebrow">CONSELHO REAL</span><div class="advisor"><span class="portrait elara">E</span><div><b>Elara Venn</b><small>Chanceler · “Precisamos de esperança.”</small></div></div><div class="advisor"><span class="portrait bram">B</span><div><b>Bram Torv</b><small>Marechal · “Muralhas primeiro.”</small></div></div><button class="text-button" id="council-button">Ver conselho <span>→</span></button>
+        </aside>
+      </div>
+      <section class="bottom-grid"><section class="panel event-card"><div class="event-icon">!</div><div><span class="eyebrow">DECISÃO URGENTE</span><h2 id="event-title">Lobos à porta</h2><p id="event-text">Valtoria exige tributos que não podemos pagar, e bandidos queimam nossas aldeias. Qual será sua ordem?</p></div><div class="choices" id="choices"></div></section><section class="panel quest-card"><span class="eyebrow">PRÓXIMO OBJETIVO</span><h2>Reconstruir a esperança</h2><p>Erga uma Fazenda ou recrute a Milícia para proteger Cinzas Altas.</p><div class="quest-progress"><i id="quest-progress"></i></div><small id="quest-label">0 / 1 tarefas concluídas</small></section></section>
+    </section>
+    <section id="buildings" class="view"><div class="view-heading"><span class="eyebrow">INFRAESTRUTURA</span><h2>Erga um reino digno da coroa</h2><p>Construções terminam imediatamente nesta versão de protótipo.</p></div><div class="building-grid" id="building-grid"></div></section>
+    <section id="technology" class="view"><div class="view-heading"><span class="eyebrow">ACADEMIA REAL</span><h2>Escolha o legado do seu reino</h2><p>Pesquise uma doutrina por semana para desbloquear novas estratégias.</p></div><div class="tech-grid" id="tech-grid"></div></section>
+    <section id="battle" class="view"><div class="battle-header"><div><span class="eyebrow">ESCARAMUÇA NAS COLINAS</span><h2>Defenda o caminho de Cinzas Altas</h2><p id="battle-status">Posicione suas tropas e elimine os três saqueadores.</p></div><button class="gold-button" id="new-skirmish">Recomeçar batalha</button></div><div class="battle-layout"><section class="battlefield panel"><div class="turn-label">RODADA <span id="round">1</span> · <b id="turn-side">SUA VEZ</b></div><div id="grid" class="grid"></div></section><aside class="panel battle-info"><span class="eyebrow">UNIDADE SELECIONADA</span><h2 id="unit-name">Nenhuma unidade</h2><p id="unit-desc">Clique em um soldado dourado para ver suas ações.</p><div class="unit-stats" id="unit-stats"></div><button id="attack-button" class="gold-button full" disabled>Atacar inimigo adjacente</button><p class="battle-help">Dica: selecione uma unidade e clique em uma casa destacada para mover. Ataques ocorrem em inimigos adjacentes.</p></aside></div></section>
+  </main><div id="toast" class="toast" role="status"></div><script src="app.js"></script>
+</body></html>
